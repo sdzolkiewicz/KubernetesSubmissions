@@ -49,6 +49,7 @@ docker push sdzol/todo-app
 
 ```bash
 kubectl create deployment todo-app-dep --image=sdzol/todo-app
+kubectl apply -f manifests/deployment.yaml
 kubectl logs deployment/todo-app-dep
 # [Nest] 46306  - 12/04/2026, 4:18:43 PM     LOG [Bootstrap] Server started in port 8080
 ```
