@@ -7,10 +7,16 @@ import { join } from 'path';
 
 @Module({
   imports: [
-    ConfigModule.forRoot(),
-    ServeStaticModule.forRoot({
-      rootPath: join(__dirname, '..', '..', 'client', 'dist'),
+    ConfigModule.forRoot({
+      envFilePath: ['.env.development', '.env'],
     }),
+    ...(process.env.NODE_ENV === 'production'
+      ? [
+          ServeStaticModule.forRoot({
+            rootPath: join(__dirname, '..', '..', 'client', 'dist'),
+          }),
+        ]
+      : []),
   ],
   controllers: [AppController],
   providers: [AppService],
