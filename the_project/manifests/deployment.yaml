@@ -14,4 +14,7 @@ spec:
     spec:
       containers:
         - name: todo
-          image: sdzol/todo-app:1.4
+          image: sdzol/todo-app:1.5.1
+          env:
+            - name: PORT
+              value: '8080'

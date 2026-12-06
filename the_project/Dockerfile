@@ -4,6 +4,10 @@ WORKDIR /app
 
 COPY package*.json ./
 
+COPY apps/server/package.json apps/server/
+
+COPY apps/client/package.json apps/client/
+
 RUN npm ci 
 
 COPY . .
@@ -16,12 +20,18 @@ WORKDIR /app
 
 COPY package*.json ./
 
+COPY apps/server/package.json apps/server/
+
+COPY apps/client/package.json apps/client/
+
 RUN npm ci 
 
-COPY --from=build /app/dist ./dist
+COPY --from=build /app/apps/server/dist apps/server/dist
 
-ENV PORT=8080
+COPY --from=build /app/apps/client/dist apps/client/dist
+
+ENV NODE_ENV=production
 
 USER node
 
-ENTRYPOINT [ "node", "dist/main" ]
+ENTRYPOINT [ "node", "apps/server/dist/main" ]
