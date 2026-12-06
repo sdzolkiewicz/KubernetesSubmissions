@@ -32,8 +32,6 @@ COPY --from=build /app/apps/client/dist apps/client/dist
 
 ENV NODE_ENV=production
 
-ENV PORT=8080
-
 USER node
 
 ENTRYPOINT [ "node", "apps/server/dist/main" ]
