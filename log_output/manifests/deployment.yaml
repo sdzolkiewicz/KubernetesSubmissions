@@ -14,4 +14,7 @@ spec:
     spec:
       containers:
         - name: logoutput
-          image: sdzol/log-output-app:1.1
+          image: sdzol/log-output-app:1.7
+          env:
+            - name: PORT
+              value: "3000"
