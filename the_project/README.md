@@ -27,8 +27,8 @@ the_project/
 │   ├── server/         NestJS backend
 │   └── client/         React SPA (Vite)
 ├── manifests/          Kubernetes manifests
-│   ├── deployment.yaml      
-│   └── service.yaml  
+│   ├── deployment.yaml
+│   └── service.yaml
 ├── Dockerfile
 └── package.json
 ```
@@ -78,14 +78,14 @@ docker push sdzol/todo-app:1.5.1
 
 ## Kubernetes (k3d)
 
-Create cluster and open ports 
+Create cluster and open ports
+
 ```bash
-k3d cluster create --port 8082:30080@agent:0 --agents 2
+k3d cluster create --port 8082:30080@agent:0 -p 8081:80@loadbalancer --agents 2
 ```
 
 ```bash
-kubectl apply -f manifests/deployment.yaml
-kubectl apply -f manifests/service.yaml
+kubectl apply -f manifests
 ```
 
-Now visit http://localhost:8082 and the todo frontend should be visible
+Now visit http://localhost:8081 and the todo frontend should be visible
