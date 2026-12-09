@@ -26,7 +26,6 @@ log_output/
 ├── manifests/
 │   ├── deployment.yaml
 │   └── service.yaml
-│   └── ingress.yaml
 ├── Dockerfile
 └── package.json
 ```
