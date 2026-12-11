@@ -1,0 +1,22 @@
+services:
+  reader:
+    image: sdzol/log-output-reader:1.10
+    build: ./apps/reader/
+    ports:
+      - '3000:3000'
+    volumes:
+      - logs:/usr/src/app/logs
+    user: root
+    environment:
+      - PORT=3000
+      - LOG_DIR=/usr/src/app/logs
+  generator:
+    image: sdzol/log-output-generator:1.10
+    build: ./apps/generator/
+    volumes:
+      - logs:/usr/src/app/logs
+    user: root
+    environment:
+      - LOG_DIR=/usr/src/app/logs
+volumes:
+  logs:

@@ -1,10 +1,12 @@
 FROM node:alpine
 
-WORKDIR /myapp
+WORKDIR /usr/src/app
 
-COPY . .
+COPY package.json ./
 
 RUN npm install
+
+COPY . .
 
 USER node
 

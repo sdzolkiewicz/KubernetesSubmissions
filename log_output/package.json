@@ -1,23 +1,23 @@
 {
   "name": "log_output",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
   "scripts": {
-    "start": "node src/server.ts",
-    "start:dev": "node --watch src/server.ts"
+    "dev": "concurrently \"npm:dev:reader\" \"npm:dev:generator\"",
+    "dev:reader": "cd apps/reader && npm run start:dev",
+    "dev:generator": "cd apps/generator && npm run dev",
+    "build": "npm run build -w apps/generator && npm run build -w apps/reader"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module",
+  "type": "commonjs",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "devDependencies": {
-    "@types/express": "^5.0.6",
-    "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
-  },
-  "dependencies": {
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0"
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.2"
   }
 }
