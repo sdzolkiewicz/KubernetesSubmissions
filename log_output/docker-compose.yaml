@@ -1,6 +1,6 @@
 services:
   reader:
-    image: sdzol/log-output-reader:1.10
+    image: sdzol/log-output-reader:1.11
     build: ./apps/reader/
     ports:
       - '3000:3000'
@@ -11,7 +11,7 @@ services:
       - PORT=3000
       - LOG_DIR=/usr/src/app/logs
   generator:
-    image: sdzol/log-output-generator:1.10
+    image: sdzol/log-output-generator:1.11
     build: ./apps/generator/
     volumes:
       - logs:/usr/src/app/logs

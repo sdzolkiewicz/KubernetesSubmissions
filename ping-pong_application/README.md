@@ -31,9 +31,10 @@ ping-pong_application/
 
 Environment variables can be set in `.env` files.
 
-| Variable | Default | Description         |
-| -------- | ------- | ------------------- |
-| `PORT`   | `3000`  | Port of the server. |
+| Variable    | Default               | Description                                  |
+| ----------- | --------------------- | -------------------------------------------- |
+| `PORT`      | `3000`                | Port of the server.                          |
+| `PINGS_DIR` | `/usr/src/app/pings/` | directory where `pings` file will be created |
 
 ## Project setup
 
@@ -66,7 +67,7 @@ Create cluster and open ports
 k3d cluster create --port 8082:30080@agent:0 -p 8081:80@loadbalancer --agents 2
 ```
 
-Apply all manifests for both apps, by running this command from `ping-pong_application/` and `log_output/` folders. File `ingress.yaml` contains declaration of shared ingress for both apps. 
+Apply all manifests for both apps, by running this command from `ping-pong_application/` and `log_output/` folders. File `ingress.yaml` contains declaration of shared ingress for both apps.
 
 ```bash
 kubectl apply -f manifests

@@ -12,12 +12,17 @@ spec:
       labels:
         app: logoutput
     spec:
+      securityContext:
+        fsGroup: 1099
       volumes:
+        - name: shared-pings
+          persistentVolumeClaim:
+            claimName: pings-claim
         - name: shared-logs
           emptyDir: {}
       containers:
         - name: logoutput-generator
-          image: sdzol/log-output-generator:1.10
+          image: sdzol/log-output-generator:1.11
           env:
             - name: PORT
               value: '3000'
@@ -27,10 +32,14 @@ spec:
             - name: shared-logs
               mountPath: /usr/src/app/logs
         - name: logoutput-reader
-          image: sdzol/log-output-reader:1.10
+          image: sdzol/log-output-reader:1.11
           volumeMounts:
             - name: shared-logs
               mountPath: /usr/src/app/logs
+            - name: shared-pings
+              mountPath: /usr/src/app/pings
           env:
             - name: LOG_DIR
               value: './logs/'
+            - name: PINNGS_DIR
+              value: './pings/'

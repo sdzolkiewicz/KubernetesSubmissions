@@ -14,7 +14,12 @@
 
 ## Endpoints
 
-- `GET /status` - returns status e.g. `2020-03-30T12:15:17.705Z: 8523ecb1-c716-4cb6-a044-b9e83bb98e43`
+- `GET /status` - returns status e.g.:
+
+```
+2020-03-30T12:15:17.705Z: 8523ecb1-c716-4cb6-a044-b9e83bb98e43
+Ping / pongs 0
+```
 
 ## Project structure
 
@@ -50,10 +55,11 @@
 
 Environment variables can be set in `.env` files. Each app reads the files from its own folder. Example env files are provided in apps folders.
 
-| Variable  | Folder                                  | Default              | Description                                 |
-| --------- | --------------------------------------- | -------------------- | ------------------------------------------- |
-| `PORT`    | `apps/reader`                           | `3000`               | Port to access the app                      |
-| `LOG_DIR` | both `apps/generator` and `apps/reader` | `/usr/src/app/logs/` | directory where `logs` file will be created |
+| Variable    | Folder                                  | Default               | Description                                  |
+| ----------- | --------------------------------------- | --------------------- | -------------------------------------------- |
+| `PORT`      | `apps/reader`                           | `3000`                | Port to access the app                       |
+| `LOG_DIR`   | both `apps/generator` and `apps/reader` | `/usr/src/app/logs/`  | directory where `logs` file will be created  |
+| `PINGS_DIR` | `apps/reader`                           | `/usr/src/app/pings/` | directory where `pings` file will be created |
 
 ## Project setup
 

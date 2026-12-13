@@ -12,7 +12,7 @@ export const generateStatus = (): string =>
   `${new Date().toISOString()}: ${randomString}`;
 
 export const commitToFile = (content: string): void => {
-  fs.writeFile(filePath, content + `\n`, { flag: 'a+' }, (err) => {
+  fs.writeFile(filePath, content, (err) => {
     {
       if (err) {
         console.error(err);

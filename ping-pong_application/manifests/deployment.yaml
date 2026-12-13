@@ -12,9 +12,18 @@ spec:
       labels:
         app: pingpong
     spec:
+      securityContext:
+        fsGroup: 1099
+      volumes:
+        - name: shared-pings
+          persistentVolumeClaim:
+            claimName: pings-claim
       containers:
         - name: pingpong
-          image: sdzol/ping-pong-app:1.9
+          image: sdzol/ping-pong-app:1.11
           env:
             - name: PORT
               value: "3000"
+          volumeMounts:
+            - name: shared-pings
+              mountPath: /usr/src/app/pings
