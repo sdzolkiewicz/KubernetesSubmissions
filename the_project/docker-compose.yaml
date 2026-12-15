@@ -1,0 +1,16 @@
+services:
+  reader:
+    image: sdzol/todo-app:1.12
+    build: .
+    ports:
+      - '3000:3000'
+    volumes:
+      - cache:/app/cache
+    user: root
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - IMAGE_DIR=/app/cache
+      - CACHE_TTL=6000
+volumes:
+  cache:

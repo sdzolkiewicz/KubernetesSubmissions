@@ -37,12 +37,14 @@ the_project/
 
 Environment variables can be set in `.env` files. Each app reads the files from its own folder. Example env files are provided in apps folders.
 
-| Variable        | Folder        | Default                 | Description                                                                           |
-| --------------- | ------------- | ----------------------- | ------------------------------------------------------------------------------------- |
-| `NODE_ENV`      | `apps/server` | -                       | When set to `production`, the backend serves the SPA.                                 |
-| `PORT`          | `apps/server` | `3000`                  | Port of the Nest server.                                                              |
-| `API_PROXY_URL` | `apps/client` | `http://localhost:3000` | Development only. Vite proxies `/api` requests - It should point to the Nest backend. |
-| `VITE_PORT`     | `apps/client` | `5173`                  | Development only. Port of the React Development server.                               |
+| Variable        | Folder        | Default                        | Description                                                                           |
+| --------------- | ------------- | ------------------------------ | ------------------------------------------------------------------------------------- |
+| `NODE_ENV`      | `apps/server` | -                              | When set to `production`, the backend serves the SPA.                                 |
+| `PORT`          | `apps/server` | `3000`                         | Port of the Nest server.                                                              |
+| `API_PROXY_URL` | `apps/client` | `http://localhost:3000`        | Development only. Vite proxies `/api` requests - It should point to the Nest backend. |
+| `VITE_PORT`     | `apps/client` | `5173`                         | Development only. Port of the React Development server.                               |
+| `IMAGE_DIR`     | `apps/server` | `join(process.cwd(), 'files')` | Directory where image will be saved.                                                  |
+| `CACHE_TTL`     | `apps/server` | `60000`                        | Cached image TTL                                                                      |
 
 ## Project setup
 
@@ -71,21 +73,19 @@ npm run build
 Dockerfile in the_project root folder builds both apps and sets `NODE_ENV=production`. Apps should be kept in the same position relative to each other, so NestJS can find and serve the SPA.
 
 ```bash
-docker build -t sdzol/todo-app:1.5.1 .
-docker run -p 3000:3000 sdzol/todo-app:1.5.1
-docker push sdzol/todo-app:1.5.1
+docker build -t sdzol/todo-app:1.12 .
+docker run -p 3000:3000 sdzol/todo-app:1.12
+docker push sdzol/todo-app:1.12
 ```
 
-## Kubernetes (k3d)
+## K3d setup/deploy
 
-Create cluster and open ports
-
-```bash
-k3d cluster create --port 8082:30080@agent:0 -p 8081:80@loadbalancer --agents 2
-```
+To set up the app for this exercise, use the scripts that are located in the root directory of this repository.
+[Read more about the scripts here.](/infrastructure/README.md)
 
 ```bash
-kubectl apply -f manifests
+./deploy.sh
+./setup.sh
 ```
 
 Now visit http://localhost:8081 and the todo frontend should be visible

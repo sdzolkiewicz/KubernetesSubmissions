@@ -17,7 +17,7 @@ spec:
       volumes:
         - name: shared-pings
           persistentVolumeClaim:
-            claimName: pings-claim
+            claimName: mypv-claim
         - name: shared-logs
           emptyDir: {}
       containers:

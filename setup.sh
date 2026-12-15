@@ -2,12 +2,15 @@
 CLUSTER="k3s-default"
 AGENTS=2
 NODE_DATA_DIR="/tmp/kube"      
-TAG="1.11"
+TAG="1.12"
 
+# IMAGES="
+# log_output/apps/generator  sdzol/log-output-generator
+# log_output/apps/reader     sdzol/log-output-reader
+# ping-pong_application      sdzol/ping-pong-app
+# "
 IMAGES="
-log_output/apps/generator  sdzol/log-output-generator
-log_output/apps/reader     sdzol/log-output-reader
-ping-pong_application      sdzol/ping-pong-app
+the_project                sdzol/todo-app
 "
 
 cd "$(dirname "$0")"

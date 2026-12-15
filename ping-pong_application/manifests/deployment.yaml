@@ -17,13 +17,15 @@ spec:
       volumes:
         - name: shared-pings
           persistentVolumeClaim:
-            claimName: pings-claim
+            claimName: mypv-claim
       containers:
         - name: pingpong
           image: sdzol/ping-pong-app:1.11
           env:
             - name: PORT
               value: "3000"
+            - name: PINNGS_DIR
+              value: "./pings/"
           volumeMounts:
             - name: shared-pings
               mountPath: /usr/src/app/pings

@@ -1,7 +1,8 @@
 #!/usr/bin/env sh
 
 INFRA_DIR="infrastructure"
-APP_DIRS="log_output/manifests ping-pong_application/manifests"
+# APP_DIRS="log_output/manifests ping-pong_application/manifests"
+APP_DIRS="the_project/manifests"
 NODE="k3d-k3s-default-agent-0"
 HOST_PATH="/tmp/kube"
 

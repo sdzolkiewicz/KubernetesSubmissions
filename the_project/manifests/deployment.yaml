@@ -12,9 +12,22 @@ spec:
       labels:
         app: todo
     spec:
+      securityContext:
+        fsGroup: 1099
+      volumes:
+        - name: cached-image
+          persistentVolumeClaim:
+            claimName: mypv-claim
       containers:
         - name: todo
-          image: sdzol/todo-app:1.5.1
+          image: sdzol/todo-app:1.12
           env:
             - name: PORT
               value: '8080'
+            - name: IMAGE_DIR
+              value: /app/cache
+            - name: CACHE_TTL
+              value: '360000'
+          volumeMounts:
+            - name: cached-image
+              mountPath: /app/cache
