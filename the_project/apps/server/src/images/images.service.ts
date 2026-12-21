@@ -12,7 +12,7 @@ export class ImagesService {
   private readonly dir = process.env.IMAGE_DIR ?? join(process.cwd(), 'files');
   private readonly imagePath = join(this.dir, 'image.jpg');
   private readonly tmpImagePath = join(this.dir, 'image.tmp.jpg');
-  private readonly cacheAge = Number(process.env.CACHE_TTL) ?? 10 * 60 * 1000;
+  private readonly cacheAge = Number(process.env.CACHE_TTL ?? 10 * 60 * 1000);
   private downloadPromise: Promise<void> | null = null;
 
   constructor(private readonly http: HttpClient) {}

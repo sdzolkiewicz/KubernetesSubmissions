@@ -49,7 +49,8 @@ function App() {
   }, []);
 
   return (
-    <div className={styles.todo__wrapper}>
+    <div className={styles[`todo-app`]}>
+      <h1 className={styles[`todo-app__title`]}>Todo App</h1>
       <CachedImage />
       <div className={styles.todo}>
         <TodoInput

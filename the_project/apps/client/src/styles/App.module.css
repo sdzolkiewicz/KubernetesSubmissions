@@ -1,4 +1,4 @@
-.todo__wrapper {
+.todo-app {
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -8,6 +8,10 @@
   width: 100%;
   margin: auto;
   overflow: hidden;
+}
+
+.todo-app__title {
+  margin-bottom: 0;
 }
 
 .todo {
@@ -25,7 +29,7 @@
 
 .todo__button {
   height: 40px;
-    width: 676px;
+  width: 676px;
   box-sizing: border-box;
   font-size: 32px;
   display: flex;
