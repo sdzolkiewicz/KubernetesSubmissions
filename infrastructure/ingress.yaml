@@ -14,16 +14,9 @@ spec:
                 port:
                   number: 2345
           - pathType: Prefix
-            path: "/status"
+            path: "/"
             backend:
               service:
                 name: logoutput-svc
                 port:
                   number: 2345
-          - pathType: Prefix
-            path: "/"
-            backend:
-              service:
-                name: todo-svc
-                port:
-                  number: 1234

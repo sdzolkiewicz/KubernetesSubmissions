@@ -3,7 +3,7 @@ import { getLogsWithPings } from '../services/logsWithPingsFacade.ts';
 
 const router = Router();
 
-router.get('/status', async (req, res) => {
+router.get('/', async (req, res) => {
   res.send(await getLogsWithPings());
 });
 

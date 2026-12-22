@@ -2,9 +2,11 @@ FROM node:alpine
 
 WORKDIR /myapp
 
-COPY . .
+COPY package.json ./
 
 RUN npm install
+
+COPY . .
 
 USER node
 

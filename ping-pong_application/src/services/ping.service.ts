@@ -41,4 +41,13 @@ export const reqisterRequest = async (): Promise<number> => {
   return count;
 };
 
-export default { reqisterRequest };
+export const getPings = async (): Promise<number> => {
+  try {
+    return await getRequestCount();
+  } catch (err) {
+    console.log(err);
+    return 0;
+  }
+};
+
+export default { reqisterRequest, getPings };

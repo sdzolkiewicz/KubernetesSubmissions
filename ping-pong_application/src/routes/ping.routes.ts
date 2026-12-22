@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { getPing } from "../controllers/ping.controller.ts";
+import { handlePingPong, getPings } from "../controllers/ping.controller.ts";
 
 const router = Router();
 
-router.get("/", getPing);
-
+router.get("/pingpong", handlePingPong);
+router.get("/pings", getPings);
 export default router;

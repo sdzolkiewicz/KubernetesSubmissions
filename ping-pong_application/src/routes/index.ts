@@ -6,6 +6,6 @@ const router = Router();
 router.get("/", (req: Request, res: Response) => {
   res.send("ok");
 });
-router.use("/pingpong", pingRoutes);
+router.use("/", pingRoutes);
 
 export default router;

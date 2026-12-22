@@ -1,13 +1,7 @@
-import fs from 'node:fs';
-import path from 'node:path';
-
-const directory =
-  process.env.PINGS_DIR || path.join('/', 'usr', 'src', 'app', 'pings');
-const filePath = path.join(directory, 'pings');
-
 export const getPings = async (): Promise<string> => {
   try {
-    const data = await fs.readFileSync(filePath, 'utf8');
+    const response = await fetch('http://pingpong-svc:2345/pings');
+    const data = await response.json();
     return data;
   } catch (err) {
     return `0`;

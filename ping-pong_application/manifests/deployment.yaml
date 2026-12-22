@@ -20,7 +20,7 @@ spec:
             claimName: mypv-claim
       containers:
         - name: pingpong
-          image: sdzol/ping-pong-app:1.11
+          image: sdzol/ping-pong-app:2.1
           env:
             - name: PORT
               value: "3000"

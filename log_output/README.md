@@ -55,11 +55,10 @@ Ping / pongs 0
 
 Environment variables can be set in `.env` files. Each app reads the files from its own folder. Example env files are provided in apps folders.
 
-| Variable    | Folder                                  | Default               | Description                                  |
-| ----------- | --------------------------------------- | --------------------- | -------------------------------------------- |
-| `PORT`      | `apps/reader`                           | `3000`                | Port to access the app                       |
-| `LOG_DIR`   | both `apps/generator` and `apps/reader` | `/usr/src/app/logs/`  | directory where `logs` file will be created  |
-| `PINGS_DIR` | `apps/reader`                           | `/usr/src/app/pings/` | directory where `pings` file will be created |
+| Variable  | Folder                                  | Default              | Description                                 |
+| --------- | --------------------------------------- | -------------------- | ------------------------------------------- |
+| `PORT`    | `apps/reader`                           | `3000`               | Port to access the app                      |
+| `LOG_DIR` | both `apps/generator` and `apps/reader` | `/usr/src/app/logs/` | directory where `logs` file will be created |
 
 ## Project setup
 
@@ -85,22 +84,22 @@ docker compose up
 docker compose push
 ```
 
-## Kubernetes (k3d)
+## K3d setup/deploy
 
-Create cluster and open ports
+To set up the app for this exercise, use the scripts that are located in the root directory of this repository.
+[Read more about the scripts here.](/infrastructure/README.md)
 
+This one will create the k3d cluster and will build and import images. 
 ```bash
-k3d cluster create --port 8082:30080@agent:0 -p 8081:80@loadbalancer --agents 2
+./setup.sh
 ```
 
-_**Important**_ This app shares ingress with ping-pong_application! Run this command in both places - in ping-pong_application and in log_output root folders.
+This one will apply manifests from folders:
+- infrastructure
+- log_output/manifests
+- ping-pong_application/manifests
 
 ```bash
-kubectl apply -f manifests
+./deploy.sh
 ```
 
-Now `GET http://localhost:8081/status` should return status.
-
-```bash
-2026-12-08T17:26:25.284Z: f77a213d-73e0-44c2-b57d-e3969a195874
-```
