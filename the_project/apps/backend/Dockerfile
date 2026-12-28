@@ -2,9 +2,9 @@ FROM node:26-alpine AS build
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json ./
 
-RUN npm ci 
+RUN npm i 
 
 COPY . .
 
@@ -14,12 +14,14 @@ FROM node:26-alpine AS prod
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json ./
 
-RUN npm ci 
+RUN npm i
+
+COPY --from=build /app/dist ./dist
 
 ENV NODE_ENV=production
 
 USER node
 
-ENTRYPOINT [ "npm", "start:prod" ]
+ENTRYPOINT [ "npm", "run", "start:prod" ]

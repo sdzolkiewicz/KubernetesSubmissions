@@ -4,9 +4,10 @@
   "description": "- Web server created with use of [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository. - Port is set with use of `PORT` env variable. To read the env variable `ConfigModule.forRoot()` was imported in `app.module.ts`. - It uses logger to log output \"Server started in port NNNN\".",
   "main": "index.js",
   "scripts": {
-    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\" \"npm:dev:backend\"",
     "dev:server": "cd apps/server && npm run start:dev",
     "dev:client": "cd apps/client && npm run dev",
+    "dev:backend": "cd apps/backend && npm run start:dev",
     "build": "npm run build -w apps/client && npm run build -w apps/server"
   },
   "keywords": [],

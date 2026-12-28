@@ -1,12 +1,8 @@
-import React, {
-  useState,
-  useContext,
-  useCallback,
-  useMemo,
-  useRef,
-  useEffect,
-} from 'react';
-import { TodoContext } from '../context/TodoContext';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
+import {
+  useDeleteTodoMutation,
+  useUpdateTodoMutation,
+} from '../store/todosApi';
 import { useValidation } from '../hooks/useValidation';
 import deleteIcon from '../assets/delete.svg';
 import writeIcon from '../assets/write.svg';
@@ -14,59 +10,56 @@ import cancelIcon from '../assets/close.svg';
 import saveIcon from '../assets/check.svg';
 import styles from '../styles/TodoItem.module.css';
 
-const TodoItem = ({ todo }) => {
-  const {
-    deleteTodo,
-    error: appError,
-    toggleComplete,
-    editTodo,
-    todos: allTodos,
-    clearError,
-  } = useContext(TodoContext);
+const TodoItem = ({ todo, allTodos }) => {
+  const [updateTodo] = useUpdateTodoMutation();
+  const [deleteTodo] = useDeleteTodoMutation();
   const [isEditing, setIsEditing] = useState(false);
   const [editedText, setEditedText] = useState(todo.text);
   const inputRef = useRef(null);
-  const { error: editError, isValid: isEditValid } = useValidation(
-    editedText,
-    allTodos,
-    todo.id,
-  );
+  const { error: editError } = useValidation(editedText, allTodos, todo.id);
 
   useEffect(() => {
     if (inputRef.current) inputRef.current.focus();
   }, [isEditing]);
 
-  const handleDelete = useCallback(() => {
-    deleteTodo(todo.id);
-    clearError();
-  }, [deleteTodo, todo.id, clearError]);
+  const handleDelete = useCallback(async () => {
+    try {
+      await deleteTodo(todo.id).unwrap();
+    } catch {
+      alert('Error: the to-do could not be deleted.');
+    }
+  }, [deleteTodo, todo.id]);
 
-  const handleToggleComplete = useCallback(() => {
-    toggleComplete(todo.id);
-    clearError();
-  }, [toggleComplete, todo.id, clearError]);
+  const handleToggleComplete = useCallback(async () => {
+    try {
+      await updateTodo({ id: todo.id, completed: !todo.completed }).unwrap();
+    } catch {
+      alert('Error: the to-do could not be updated.');
+    }
+  }, [updateTodo, todo.id, todo.completed]);
 
   const handleEdit = useCallback(() => {
+    setEditedText(todo.text);
     setIsEditing(true);
-    clearError();
-  }, [clearError]);
+  }, [todo.text]);
 
-  const handleSaveEdit = useCallback(() => {
+  const handleSaveEdit = useCallback(async () => {
     if (editError) {
       if (inputRef.current) inputRef.current.focus();
       alert(`Error: ${editError}`);
       return;
     }
-    editTodo(todo.id, editedText);
-    setIsEditing(false);
-    clearError();
-  }, [editTodo, todo.id, editedText, isEditValid, editError, clearError]);
+    try {
+      await updateTodo({ id: todo.id, text: editedText }).unwrap();
+      setIsEditing(false);
+    } catch {
+      alert('Error: the to-do could not be saved.');
+    }
+  }, [updateTodo, todo.id, editedText, editError]);
 
   const handleCancelEdit = useCallback(() => {
-    setEditedText(todo.text);
     setIsEditing(false);
-    clearError();
-  }, [todo.text, clearError]);
+  }, []);
 
   return (
     <li key={todo.text} className={styles.todo__task}>

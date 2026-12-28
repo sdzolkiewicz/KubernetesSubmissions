@@ -1,20 +1,22 @@
-import { useState, useRef, useContext, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import TodoInput from './components/TodoInput';
-import { TodoContext } from './context/TodoContext';
+import {
+  useAddTodoMutation,
+  useDeleteTodoMutation,
+  useGetTodosQuery,
+} from './store/todosApi';
 import { useValidation } from './hooks/useValidation';
 import { useHasCompletedTodos } from './hooks/useHasCompletedTodos';
 import TodoList from './components/TodoList';
 import styles from './styles/App.module.css';
 import CachedImage from './components/CachedImage';
 
+const NO_TODOS = [];
+
 function App() {
-  const {
-    todos,
-    error: appError,
-    addTodo,
-    clearError,
-    clearCompletedTodos,
-  } = useContext(TodoContext);
+  const { data: todos = NO_TODOS, isLoading, isError } = useGetTodosQuery();
+  const [addTodo, { isLoading: isAdding }] = useAddTodoMutation();
+  const [deleteTodo] = useDeleteTodoMutation();
   const inputRef = useRef(null);
   const [newTodoText, setNewTodoText] = useState('');
   const { error: inputError, isValid: isValidInput } = useValidation(
@@ -25,19 +27,31 @@ function App() {
   const [isInputFocused, setIsInputFocused] = useState(false);
   const hasCompleted = useHasCompletedTodos(todos);
 
-  const handleAddTodo = useCallback(() => {
-    if (!isValidInput) {
+  const handleAddTodo = useCallback(async () => {
+    if (!isValidInput || isAdding) {
       return;
     }
 
-    addTodo(newTodoText);
-
-    setNewTodoText('');
-
-    if (inputRef.current) {
-      inputRef.current.focus();
+    inputRef.current?.focus();
+    try {
+      await addTodo(newTodoText).unwrap();
+      setNewTodoText('');
+    } catch {
+      alert('Error: the to-do could not be added.');
     }
-  }, [newTodoText, addTodo, isValidInput, clearError, todos]);
+  }, [newTodoText, addTodo, isValidInput, isAdding]);
+
+  const handleClearCompleted = useCallback(async () => {
+    try {
+      await Promise.all(
+        todos
+          .filter((todo) => todo.completed)
+          .map((todo) => deleteTodo(todo.id).unwrap()),
+      );
+    } catch {
+      alert('Error: some completed to-dos could not be deleted.');
+    }
+  }, [todos, deleteTodo]);
 
   const handleFocus = useCallback(() => {
     setIsInputFocused(true);
@@ -45,7 +59,6 @@ function App() {
 
   const handleBlur = useCallback(() => {
     setIsInputFocused(false);
-    clearError();
   }, []);
 
   return (
@@ -65,9 +78,16 @@ function App() {
         {inputError && isInputFocused && (
           <p className={styles.error}>{inputError}</p>
         )}
+        {isLoading && <p className={styles.status}>Loading to-dos...</p>}
+        {isError && (
+          <p className={styles.status}>To-dos could not be loaded.</p>
+        )}
         <TodoList todos={todos} />
         {hasCompleted && (
-          <button className={styles.todo__button} onClick={clearCompletedTodos}>
+          <button
+            className={styles.todo__button}
+            onClick={handleClearCompleted}
+          >
             Clear Completed
           </button>
         )}

@@ -1,7 +1,10 @@
 services:
-  reader:
+  frontend:
     image: sdzol/todo-app:1.12
-    build: .
+    build:
+      context: .
+      args:
+        VITE_BACKEND_URL: http://localhost:3002
     ports:
       - '3000:3000'
     volumes:
@@ -12,5 +15,16 @@ services:
       - NODE_ENV=production
       - IMAGE_DIR=/app/cache
       - CACHE_TTL=6000
+  backend:
+    image: sdzol/todo-backend:1.12
+    build: ./apps/backend
+    ports:
+      - '3002:3000'
+    user: root
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - CORS_ORIGIN=http://localhost:3000
+
 volumes:
   cache:

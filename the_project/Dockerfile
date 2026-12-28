@@ -12,6 +12,8 @@ RUN npm ci
 
 COPY . .
 
+ARG VITE_BACKEND_URL
+
 RUN npm run build
 
 FROM node:26-alpine AS prod

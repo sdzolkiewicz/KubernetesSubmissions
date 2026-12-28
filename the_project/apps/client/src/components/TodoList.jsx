@@ -14,6 +14,7 @@ const TodoList = ({ todos }) => {
             <TodoItem
                 key={todo.id}
                 todo={todo}
+                allTodos={todos}
             />
         ));
     }, [todos]);

@@ -37,14 +37,16 @@ the_project/
 
 Environment variables can be set in `.env` files. Each app reads the files from its own folder. Example env files are provided in apps folders.
 
-| Variable        | Folder        | Default                        | Description                                                                           |
-| --------------- | ------------- | ------------------------------ | ------------------------------------------------------------------------------------- |
-| `NODE_ENV`      | `apps/server` | -                              | When set to `production`, the backend serves the SPA.                                 |
-| `PORT`          | `apps/server` | `3000`                         | Port of the Nest server.                                                              |
-| `API_PROXY_URL` | `apps/client` | `http://localhost:3000`        | Development only. Vite proxies `/api` requests - It should point to the Nest backend. |
-| `VITE_PORT`     | `apps/client` | `5173`                         | Development only. Port of the React Development server.                               |
-| `IMAGE_DIR`     | `apps/server` | `join(process.cwd(), 'files')` | Directory where image will be saved.                                                  |
-| `CACHE_TTL`     | `apps/server` | `60000`                        | Cached image TTL                                                                      |
+| Variable           | Folder         | Default                        | Description                                                                                 |
+| ------------------ | -------------- | ------------------------------ | ------------------------------------------------------------------------------------------- |
+| `NODE_ENV`         | `apps/server`  | -                              | When set to `production`, the backend serves the SPA.                                       |
+| `PORT`             | `apps/server`  | `3000`                         | Port of the Nest server.                                                                    |
+| `CORS_ORIGIN`      | `apps/backend` | `http://localhost:5173`        | Comma-separated list of origins allowed to call the todo backend.                           |
+| `API_PROXY_URL`    | `apps/client`  | `http://localhost:3000`        | Development only. Vite proxies `/api` requests - It should point to the Nest backend.       |
+| `VITE_BACKEND_URL` | `apps/client`  | `http://localhost:3001`        | URL of the todo backend, as seen by the browser. Set at build time (Docker build argument). |
+| `VITE_PORT`        | `apps/client`  | `5173`                         | Development only. Port of the React Development server.                                     |
+| `IMAGE_DIR`        | `apps/server`  | `join(process.cwd(), 'files')` | Directory where image will be saved.                                                        |
+| `CACHE_TTL`        | `apps/server`  | `60000`                        | Cached image TTL                                                                            |
 
 ## Project setup
 
